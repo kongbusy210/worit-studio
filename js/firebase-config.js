@@ -30,7 +30,10 @@ const FIREBASE_CONFIG = {
   apiKey: "AIzaSyAK5SpSkl2L4OUS_sdjAnCB-QA2dDnEeUw",
   authDomain: "worit-studio.firebaseapp.com",
   databaseURL: "https://worit-studio-default-rtdb.firebaseio.com",
-  projectId: "worit-studio"
+  projectId: "worit-studio",
+  storageBucket: "worit-studio.firebasestorage.app",
+  messagingSenderId: "199769614393",
+  appId: "1:199769614393:web:fec9a3bee96af1c26d85e8"
 };
 
 window.FIREBASE_CONFIG = FIREBASE_CONFIG;
