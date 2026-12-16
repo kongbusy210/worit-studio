@@ -31,18 +31,36 @@
 
 ```
 worit-studio/
-├─ index.html              # 화면 마크업
+├─ index.html              # 화면 마크업 (PWA 메타·매니페스트 링크 포함)
 ├─ css/style.css           # 파스텔 라벤더·민트·크림 테마, 모바일·PC 반응형
-├─ js/firebase-config.js   # Firebase 설정 (지금은 null → 로컬 데모 모드)
-└─ js/app.js               # 렌더링, 데모 저장소, Firebase 실시간 연동
+├─ js/firebase-config.js   # Firebase 설정 (비어 있으면 로컬 데모 모드)
+├─ js/app.js               # 렌더링, 데모 저장소, Firebase 실시간 연동
+├─ js/pwa.js               # 서비스 워커 등록 + '앱으로 설치' 버튼
+├─ manifest.json           # 웹 앱 매니페스트 (홈 화면에 추가 / 앱 설치)
+├─ sw.js                   # 서비스 워커 (오프라인 캐시 없이 네트워크 패스스루)
+├─ icons/                  # 앱 아이콘 192·512·마스커블·애플 터치·SVG
+└─ tools/                  # 아이콘 생성 스크립트 (make-icons.py, icon-template.svg)
 ```
+
+---
+
+## 📱 홈 화면에 앱으로 설치 (PWA)
+
+이 페이지는 **PWA(Progressive Web App)** 로 동작해요. 브라우저 주소창 없이 진짜 앱처럼 전체 화면으로 열립니다.
+
+- **안드로이드 크롬**: 주소창 오른쪽 메뉴(⋮) → **앱 설치** (또는 화면 오른쪽 아래 `📲 앱으로 설치` 버튼)
+- **아이폰 사파리**: 아래쪽 **공유** 버튼 → **홈 화면에 추가**
+- 설치하면 홈 화면 아이콘으로 바로 열리고, 상태 표시줄 색도 파스텔 라벤더로 맞춰져요.
+
+구성: `manifest.json`(이름·아이콘·standalone 표시·테마색) + `sw.js`(설치 조건용 서비스 워커, 캐시 없음) + `index.html`의 매니페스트·테마 메타 태그.
 
 ---
 
 ## 🔥 Firebase Realtime Database 연결하기
 
-설정이 비어 있으면(기본값 `FIREBASE_CONFIG = null`) **로컬 데모 데이터**로 예쁘게 동작합니다.
+설정이 비어 있으면(`FIREBASE_CONFIG = null`) **로컬 데모 데이터**로 예쁘게 동작합니다.
 브라우저 `localStorage`에 저장되며, 같은 브라우저의 다른 탭과도 동기화돼요.
+지금은 워릿 스튜디오 Firebase 프로젝트(`worit-studio`)에 연결되어 있어, 폰·PC 어디서 열어도 같은 데이터가 보입니다.
 
 연결하려면:
 
