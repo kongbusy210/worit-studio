@@ -1185,8 +1185,9 @@ input:focus-visible {
 
 @media (max-width: 400px) {
   .hero-badges { width: 100%; }
-  .persona-row { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
-  .persona-chip { flex: 0 0 auto; }
+  .persona-row { flex-wrap: wrap; }
+  .persona-chip { padding: 5px 10px; font-size: 11.5px; }
+  .filter-chip { padding: 4px 9px; font-size: 11px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
