@@ -1160,6 +1160,9 @@ input:focus-visible {
 .install-fab:hover { box-shadow: 0 14px 30px rgba(101, 83, 224, .42); }
 .install-fab[hidden] { display: none; }
 
+.foot-install { margin-top: 6px !important; line-height: 1.6; }
+.foot-install b { color: var(--lav-deep); }
+
 /* 앱으로 설치된 화면(standalone)에서는 하단 안전 여백을 더 줍니다 */
 @media (display-mode: standalone) {
   .app { padding-top: calc(22px + env(safe-area-inset-top)); padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
