@@ -628,15 +628,20 @@
     }
   }
 
-  async function refreshPath(path) {
+  // /office 전체를 한 번에 읽어 세 영역(agents·tasks·messages)에 반영합니다.
+  // (EventSource 스트림도 /office 하나만 열어 연결 수를 아껴요 — 모바일 브라우저의
+  //  호스트당 연결 한도(약 6개) 안에서 안정적으로 동작)
+  async function refreshOffice() {
     if (!state.fb.base) return;
     try {
-      const res = await fetch(state.fb.base + '/office/' + path + '.json', { cache: 'no-store' });
+      const res = await fetch(state.fb.base + '/office.json', { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      const data = await res.json();
+      const data = (await res.json()) || {};
       if (state.mode !== 'firebase') enterFirebaseMode();
-      applyRemote(path, data);
-      state.fb.loaded[path] = true;
+      applyRemote('agents', data.agents);
+      applyRemote('tasks', data.tasks);
+      applyRemote('messages', data.messages);
+      state.fb.loaded = { agents: true, tasks: true, messages: true };
       if (state.fb.status !== 'connected') {
         state.fb.status = 'connected';
         state.fb.detail = '';
@@ -652,28 +657,24 @@
     }
   }
 
-  function subscribePath(path) {
-    refreshPath(path);
-
+  function startOfficeStream() {
     if (typeof EventSource === 'undefined') return;
     try {
-      const es = new EventSource(state.fb.base + '/office/' + path + '.json');
-      state.fb.es[path] = es;
+      const es = new EventSource(state.fb.base + '/office.json');
+      state.fb.es = es;
       let timer = null;
       const scheduleRefresh = () => {
         clearTimeout(timer);
-        timer = setTimeout(() => refreshPath(path), 150);
+        timer = setTimeout(refreshOffice, 150);
       };
       es.addEventListener('put', scheduleRefresh);
       es.addEventListener('patch', scheduleRefresh);
       es.onmessage = scheduleRefresh;
       es.onopen = () => {
-        if (state.fb.status === 'connecting' || state.fb.status === 'error') {
-          refreshPath(path);
-        }
+        if (state.fb.status !== 'connected') refreshOffice();
       };
       // onerror: EventSource가 자동으로 재연결을 시도합니다.
-    } catch (e) { /* EventSource 미지원 시 polling 없이 fetch 결과만 사용 */ }
+    } catch (e) { /* EventSource 미지원 시 초기 fetch 결과만 사용 */ }
   }
 
   function initFirebase() {
@@ -695,7 +696,8 @@
     state.fb.base = base;
     state.fb.status = 'connecting';
     updateModeUI();
-    ['agents', 'tasks', 'messages'].forEach((path) => subscribePath(path));
+    refreshOffice();
+    startOfficeStream();
   }
 
   async function fbRequest(pathSuffix, options) {
@@ -729,7 +731,7 @@
           body: JSON.stringify(msg)
         });
         input.value = '';
-        await refreshPath('messages');
+        await refreshOffice();
       } else {
         state.messages.push(Object.assign({ id: 'd-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7) }, msg));
         state.messages = normalizeMessages(state.messages);
@@ -757,7 +759,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ status: 'done', doneAt: Date.now() })
         });
-        await refreshPath('tasks');
+        await refreshOffice();
       } else {
         const task = state.tasks.find((t) => t.id === id);
         if (task) {
