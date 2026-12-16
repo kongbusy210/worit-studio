@@ -26,20 +26,11 @@
    원래 공개용 식별자입니다. 비밀번호나 개인정보는 절대 넣지 마세요.
    ============================================================ */
 
-const FIREBASE_CONFIG = null;
-
-/* 예시 (연결할 때 null 대신 아래처럼 채워 주세요):
-
 const FIREBASE_CONFIG = {
-  apiKey: "AIza...",
+  apiKey: "AIzaSyAK5SpSkl2L4OUS_sdjAnCB-QA2dDnEeUw",
   authDomain: "worit-studio.firebaseapp.com",
   databaseURL: "https://worit-studio-default-rtdb.firebaseio.com",
-  projectId: "worit-studio",
-  storageBucket: "worit-studio.firebasestorage.app",
-  messagingSenderId: "000000000000",
-  appId: "1:000000000000:web:xxxxxxxxxxxx"
+  projectId: "worit-studio"
 };
-
-*/
 
 window.FIREBASE_CONFIG = FIREBASE_CONFIG;
