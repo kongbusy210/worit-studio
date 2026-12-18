@@ -1,0 +1,50 @@
+/* ============================================================
+   WORIT REELS EDITOR · 한국어 폰트 모음 (블로/VLLO 스타일)
+   ------------------------------------------------------------
+   - Google Fonts 12종은 index.html의 <link>로 불러옵니다.
+     (Bagel Fat One · Black Han Sans · Do Hyeon · Dongle · Gaegu ·
+      Gowun Batang · Gowun Dodum · Hahmlet · Jua · Kirang Haerang ·
+      Nanum Brush Script · Nanum Pen Script)
+   - Pretendard 는 index.html에서 jsDelivr 동적 서브셋 CSS로 불러옵니다.
+   - 여기에는 jsDelivr / 네이버 한글꼴(한글 static)에서 직접 파일로 받는
+     폰트들의 @font-face를 둡니다. 모든 주소는 200 OK · CORS 허용 확인済.
+   ============================================================ */
+
+/* 페이퍼로지 Paperlogy (눈누/프로젝트눈누 CDN) */
+@font-face{font-family:'Paperlogy';font-weight:400;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2) format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:600;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2) format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:700;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2) format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:800;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2) format('woff2')}
+
+/* 수트 SUIT (가변 굵기 100~900) */
+@font-face{font-family:'SUIT Variable';font-weight:100 900;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/variable/woff2/SUIT-Variable.woff2) format('woff2')}
+
+/* 나눔스퀘어 네오 NanumSquareNeo (가변 굵기 300~900) */
+@font-face{font-family:'NanumSquareNeo';font-weight:300 900;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/moonspam/NanumSquareNeo@latest/NanumSquareNeo-Variable.woff2) format('woff2')}
+
+/* 런드리고딕 Laundry Gothic */
+@font-face{font-family:'Laundry Gothic';font-weight:400;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2403-2@1.0/TTLaundryGothicR.woff2) format('woff2')}
+@font-face{font-family:'Laundry Gothic';font-weight:700;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2403-2@1.0/TTLaundryGothicB.woff2) format('woff2')}
+
+/* 마루부리 Maru Buri (네이버 한글꼴) */
+@font-face{font-family:'MaruBuri';font-weight:400;font-style:normal;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2) format('woff2')}
+@font-face{font-family:'MaruBuri';font-weight:600;font-style:normal;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-SemiBold.woff2) format('woff2')}
+@font-face{font-family:'MaruBuri';font-weight:700;font-style:normal;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2) format('woff2')}
+
+/* 둥근모꼴+ Fixedsys DungGeunMo (픽셀 레트로) */
+@font-face{font-family:'DungGeunMo';font-weight:400;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/yellopencil/yellopencil-webfonts@v1.7.0/fonts/rounded-fixedsys/DungGeunMo.woff2) format('woff2')}
+
+/* 갈무리11 Galmuri11 (픽셀) */
+@font-face{font-family:'Galmuri11';font-weight:400;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/quiple/galmuri@latest/dist/Galmuri11.woff2) format('woff2')}
+@font-face{font-family:'Galmuri11';font-weight:700;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/quiple/galmuri@latest/dist/Galmuri11-Bold.woff2) format('woff2')}
+
+/* 느좋체 Neujoh (릴스·쇼츠 자막용 세로로 긴 고딕) */
+@font-face{font-family:'Neujoh';font-weight:400;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/fontbee/font@main/Aiollcut/Neujoh-Regular.woff2) format('woff2')}
+@font-face{font-family:'Neujoh';font-weight:700;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/fontbee/font@main/Aiollcut/Neujoh-Bold.woff2) format('woff2')}
+
+/* 카페24 슈퍼매직 Cafe24 Super Magic */
+@font-face{font-family:'Cafe24 Super Magic';font-weight:400;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2307-2@1.0/Cafe24Supermagic-Regular-v1.0.woff2) format('woff2')}
+@font-face{font-family:'Cafe24 Super Magic';font-weight:700;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2307-2@1.0/Cafe24Supermagic-Bold-v1.0.woff2) format('woff2')}
+
+/* 카페24 아네모네 (Cafe24 Ohsquare) */
+@font-face{font-family:'Cafe24 Anemone';font-weight:400;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/Cafe24Ohsquare.woff) format('woff')}
