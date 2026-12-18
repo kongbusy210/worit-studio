@@ -7,6 +7,11 @@
 (function () {
   'use strict';
 
+  /* 콘솔 에러 점검용 간단 기록 (화면에는 영향 없음) */
+  window.__woritErrors = window.__woritErrors || [];
+  window.addEventListener('error', function (e) { try { window.__woritErrors.push(String(e.message || e.error || 'error')); } catch (x) { /* noop */ } });
+  window.addEventListener('unhandledrejection', function (e) { try { window.__woritErrors.push('rejection: ' + String(e.reason)); } catch (x) { /* noop */ } });
+
   /* ------------------------------------------------------------
      1. 상수 · 설정
      ------------------------------------------------------------ */
