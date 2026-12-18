@@ -1096,7 +1096,6 @@
     renderProjectSelect();
     renderTimeline();
     renderEditor();
-    $('cutTextLen').textContent = '';
     lastCapKey = '';
     pendingForce = true;
   }
@@ -1104,7 +1103,7 @@
   function setStyle(key, val) {
     if (!state.proj || state.proj.style[key] === val) return;
     state.proj.style[key] = val;
-    lastCapKey = ''; lastCapKey = '';
+    lastCapKey = '';
     if (key === 'bgm') {
       if (state.playing) { stopAudio(); prepareAudio().then(function () { if (state.playing) startAudio(); }); }
       else { prepareAudio(); }
@@ -1773,6 +1772,9 @@
     setInterval(function () { if (state.fb.state === 'synced') updateSyncBadge(); }, 5000);
 
     initFirebase();
+
+    /* 개발·검증용 열람창 (읽기 전용 목적) */
+    window.__woritReels = { state: state, audio: audio };
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
