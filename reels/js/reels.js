@@ -883,6 +883,7 @@
   }
 
   let rafLast = performance.now();
+  let lastAudioFix = 0;
   function loop(now) {
     const dt = Math.min(0.1, Math.max(0, (now - rafLast) / 1000));
     rafLast = now;
@@ -891,6 +892,16 @@
       if (state.playing) {
         state.elapsed += dt;
         if (state.elapsed >= T) { state.elapsed = T; setPlaying(false, true); }
+        /* 배경음악이 타임라인과 0.45초 넘게 벌어지면 가볍게 제자리로 */
+        try {
+          if (audio.src && !audio.paused) {
+            const ad = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 32;
+            const want = state.elapsed % ad;
+            if (Math.abs(audio.currentTime - want) > 0.45 && now - lastAudioFix > 800) {
+              audio.currentTime = want; lastAudioFix = now;
+            }
+          }
+        } catch (e) { /* noop */ }
       }
       const info = cutAt(state.elapsed);
       if (info) {
@@ -1729,6 +1740,16 @@
     window.addEventListener('drop', function (e) {
       if (hasFiles(e)) { e.preventDefault(); dragDepth = 0; $('dropVeil').classList.remove('on'); handleFiles(e.dataTransfer.files); }
     });
+
+    /* 첫 터치에 오디오 장치를 미리 깨워 재생 시작 지연을 줄임 */
+    const unlockAudio = function () {
+      try {
+        ensureAudioGraph();
+        if (actx && actx.state === 'suspended') { const pp = actx.resume(); if (pp && pp.catch) pp.catch(function () { /* noop */ }); }
+        if (state.proj && bgmTrack().id !== 'none') prepareAudio();
+      } catch (e) { /* noop */ }
+    };
+    window.addEventListener('pointerdown', unlockAudio, { once: true });
 
     /* 탭이 다시 보일 때 최신 상태 확인 */
     document.addEventListener('visibilitychange', function () {
