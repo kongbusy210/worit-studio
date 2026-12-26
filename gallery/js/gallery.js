@@ -634,6 +634,10 @@
         countView(id);
       }
     } else {
+      if (id) {
+        /* 없는 글이면 주소에 남은 해시를 정리 */
+        history.replaceState(null, '', location.pathname + location.search);
+      }
       state.view = 'list';
       state.currentId = null;
       state.draft = null;
