@@ -194,6 +194,17 @@ input:focus-visible {
 .badge-fire.is-error { color: #b84a63; background: #fff0f4; border-color: rgba(240, 127, 176, .4); }
 .badge-fire.is-error .dot { background: var(--pink); }
 
+/* 뒷담화 갤러리 바로가기 버튼 (헤더) */
+.badge-gallery {
+  color: #fff; text-decoration: none;
+  background: linear-gradient(135deg, #7c5cff 0%, #a56bff 60%, #ff9fcd 100%);
+  border-color: transparent;
+  box-shadow: 0 8px 18px rgba(124, 92, 255, .32);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.badge-gallery:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(124, 92, 255, .4); }
+.badge-gallery:active { transform: scale(.97); }
+
 @keyframes pulse {
   0% { box-shadow: 0 0 0 0 rgba(62, 207, 174, .5); }
   70% { box-shadow: 0 0 0 7px rgba(62, 207, 174, 0); }
