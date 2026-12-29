@@ -18,7 +18,7 @@
   <!-- 프리텐다드 (가변) -->
   <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="css/fonts.css?v=1">
-  <link rel="stylesheet" href="css/reels.css?v=3">
+  <link rel="stylesheet" href="css/reels.css?v=4">
 </head>
 <body>
 
@@ -52,11 +52,24 @@
       </div>
       <div class="stage-wrap">
         <div class="stage" id="stage">
+          <img id="stageImgBg" class="stage-bg" alt="" aria-hidden="true" hidden draggable="false">
+          <video id="stageVidBg" class="stage-bg" muted playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1" hidden></video>
           <img id="stageImg" class="stage-media" alt="현재 컷 사진" hidden draggable="false">
           <video id="stageVid" class="stage-media" muted playsinline webkit-playsinline preload="auto" hidden></video>
           <div class="stage-blank" id="stageBlank">컷이 비어 있어요<br>아래에서 사진·영상을 추가해 주세요</div>
+          <div class="safe-zone" id="safeZone" aria-hidden="true" hidden>
+            <div class="sz-band sz-top"></div>
+            <div class="sz-band sz-bottom"></div>
+            <div class="sz-band sz-right"></div>
+            <div class="sz-frame"></div>
+            <span class="sz-tag sz-tag-top">상단 UI</span>
+            <span class="sz-tag sz-tag-right">버튼</span>
+            <span class="sz-tag sz-tag-bottom">하단 캡션 · 버튼</span>
+          </div>
           <span class="stage-flag" id="stageFlag"></span>
           <span class="stage-index" id="stageIndex">1 / 11</span>
+          <div class="place-badge" id="stageBadge" hidden></div>
+          <div class="info-card" id="stageCard" hidden></div>
           <div class="cap bot box-dark" id="cap"></div>
           <div class="note" id="note"><span></span></div>
         </div>
@@ -108,6 +121,14 @@
           <input id="cutNote" class="txt" type="text" placeholder="예) *리뷰이벤트 제공 · 주소·영업시간" maxlength="70">
         </div>
         <div class="field">
+          <label class="lbl" for="cutBadge">상단 장소 배지 (선택)</label>
+          <input id="cutBadge" class="txt" type="text" placeholder="예) 📍 경산돌짜장" maxlength="40">
+        </div>
+        <div class="field">
+          <label class="lbl" for="cutCard">정보 카드 (선택)</label>
+          <textarea id="cutCard" class="ta" rows="3" placeholder="예) 🏠 경산돌짜장&#10;🍽 돌짜장 12,000원&#10;📍 경북 경산시 압량읍 건흥길 12-4&#10;🕒 화~일 11:00~20:00 · 월 휴무" maxlength="240"></textarea>
+        </div>
+        <div class="field">
           <label class="lbl" for="cutDur">컷 길이 <span class="val" id="cutDurVal">1.0초</span></label>
           <div class="dur-row">
             <button type="button" class="step-btn" id="durMinus" aria-label="0.1초 줄이기">−</button>
@@ -134,6 +155,109 @@
         <div class="field">
           <label class="lbl">자막 스타일</label>
           <div class="style-grid" id="boxGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="plan" aria-label="기획 플래너">
+      <div class="card">
+        <div class="card-head"><h2>🧭 플랫폼 · 비율 · 길이</h2><span class="count" id="planFormatNow">유튜브 쇼츠 · 9:16 · 30초</span></div>
+        <div class="field">
+          <label class="lbl">플랫폼 <span class="val" id="planRatioNow">9:16</span></label>
+          <div class="seg platform-seg" id="platformSeg"></div>
+        </div>
+        <div class="field">
+          <label class="lbl">목표 길이 <span class="val" id="planTargetNow">30초</span></label>
+          <div class="seg" id="lenSeg"></div>
+          <div class="len-custom">
+            <span>직접 입력</span>
+            <input id="lenCustom" class="txt num" type="number" min="5" max="300" step="1" inputmode="numeric" aria-label="목표 길이 직접 입력(초)" placeholder="예) 58">
+            <span>초</span>
+            <button type="button" class="mini-btn" id="lenApplyBtn">적용</button>
+          </div>
+          <div class="target-meter">
+            <div class="tm-top"><span id="targetInfo">현재 타임라인 16.0초 · 목표 30초</span><span id="targetGap">14초 더 필요해요</span></div>
+            <div class="tm-bar"><i id="targetBar"></i></div>
+            <button type="button" class="mini-btn wide" id="fitTargetBtn">⏱ 목표 길이에 맞추기</button>
+          </div>
+        </div>
+        <p class="hint" id="ratioHint">내보내기 크기 720×1280 · 고화질 1080×1920 권장</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>🖼 레이아웃 · 세이프존</h2><span class="count" id="layoutNow">꽉 채우기</span></div>
+        <div class="field">
+          <label class="lbl">화면 채우기 방식</label>
+          <div class="layout-grid" id="layoutSeg">
+            <button type="button" class="layout-btn" data-layout="crop">
+              <span class="lv lv-crop" aria-hidden="true"></span>
+              <span class="lt">꽉 채우기<small>Crop · 빈틈없이</small></span>
+            </button>
+            <button type="button" class="layout-btn" data-layout="blur">
+              <span class="lv lv-blur" aria-hidden="true"></span>
+              <span class="lt">풀프레임 + 블러 배경<small>Blur Fill · 안 잘림</small></span>
+            </button>
+          </div>
+          <p class="hint">가로 음식 영상·사진이 잘리지 않게 가운데에 원본을 그대로 두고, 배경에는 은은한 블러를 깔아요. 미리보기와 내보내기 모두 적용돼요.</p>
+        </div>
+        <div class="field">
+          <label class="lbl">확인용 가이드</label>
+          <div class="toggle-row">
+            <button type="button" class="toggle" id="safeToggle" role="switch" aria-checked="false"><i></i><span>세이프존 가이드</span></button>
+            <button type="button" class="toggle" id="subtitleToggle" role="switch" aria-checked="true"><i></i><span>자막 표시</span></button>
+          </div>
+          <p class="hint">세이프존은 플랫폼 UI 버튼·하단 캡션에 가려지는 영역을 초록 점선으로 보여 줘요. 확인용이라 영상에는 안 들어가요.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>🔊 오디오 모드 · BGM 무드</h2><span class="count" id="audioNow">현장음 + BGM만</span></div>
+        <div class="field">
+          <label class="lbl">오디오 모드</label>
+          <div class="seg col" id="audioSeg"></div>
+        </div>
+        <div class="field">
+          <label class="lbl">BGM 무드 <span class="val" id="moodNow">감성</span></label>
+          <div class="seg" id="moodSeg"></div>
+        </div>
+        <p class="hint">브라우저 미리보기·내보내기의 BGM은 ‘내보내기’ 탭 배경음악 목록과 같은 설정이에요. ‘원본 오디오만’을 고르면 BGM 없이 재생·내보내기 돼요. 현장음·AI 나레이션 믹싱은 ‘피클에게 제작 요청 복사’에 함께 담겨요.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>🧾 가게·메뉴 정보 → 자동 초안</h2><span class="count">자막 · 정보 카드 · 업로드 문구</span></div>
+        <div class="field-grid">
+          <div class="field"><label class="lbl" for="infoStore">가게명 / 주제</label><input id="infoStore" class="txt" type="text" maxlength="40" placeholder="예) 경산돌짜장"></div>
+          <div class="field"><label class="lbl" for="infoMenu">대표 메뉴 · 가격</label><input id="infoMenu" class="txt" type="text" maxlength="70" placeholder="예) 돌짜장 12,000원"></div>
+          <div class="field"><label class="lbl" for="infoPoint">포인트</label><input id="infoPoint" class="txt" type="text" maxlength="70" placeholder="예) 직접 부쳐 먹는 부침개 · 넓은 주차장"></div>
+          <div class="field"><label class="lbl" for="infoSummary">한 줄 요약</label><input id="infoSummary" class="txt" type="text" maxlength="90" placeholder="예) 짜장 먹으러 갔다가 닭갈비·유린기까지 한 상 가득"></div>
+          <div class="field"><label class="lbl" for="infoAddress">주소 / 위치</label><input id="infoAddress" class="txt" type="text" maxlength="80" placeholder="예) 경북 경산시 압량읍 건흥길 12-4"></div>
+          <div class="field"><label class="lbl" for="infoHours">영업시간 / 휴무</label><input id="infoHours" class="txt" type="text" maxlength="80" placeholder="예) 화~일 11:00~20:00 · 월요일 휴무"></div>
+          <div class="field"><label class="lbl" for="infoCta">CTA 문구</label><input id="infoCta" class="txt" type="text" maxlength="70" placeholder="나중에 다시 보려면 저장해 두세요"></div>
+          <div class="field"><label class="lbl" for="infoLink">참고 링크 (선택)</label><input id="infoLink" class="txt" type="text" maxlength="150" placeholder="예) 네이버 지도 · 블로그 링크"></div>
+        </div>
+        <div class="draft-actions">
+          <button type="button" class="export-btn primary" id="makeDraftBtn">
+            <span class="eo">✨</span>
+            <span><span class="et">자막 · 정보 카드 · 업로드 초안 만들기</span><span class="es">타임라인에 자동 배치 + 제목 3개 · 설명란 · 해시태그</span></span>
+          </button>
+          <button type="button" class="export-btn" id="copyPlanReqBtn">
+            <span class="eo">📋</span>
+            <span><span class="et">피클에게 제작 요청 복사</span><span class="es">기획 요약 + 가게 정보 + 컷 구성 + 프로젝트 JSON</span></span>
+          </button>
+        </div>
+        <div class="draft-out" id="draftOut" hidden>
+          <div class="draft-block">
+            <div class="draft-head"><span>제목 후보 3개</span><button type="button" class="mini-btn" data-copy="titles">복사</button></div>
+            <ol id="draftTitles"></ol>
+          </div>
+          <div class="draft-block">
+            <div class="draft-head"><span>설명란</span><button type="button" class="mini-btn" data-copy="desc">복사</button></div>
+            <pre id="draftDesc"></pre>
+          </div>
+          <div class="draft-block">
+            <div class="draft-head"><span>해시태그</span><button type="button" class="mini-btn" data-copy="tags">복사</button></div>
+            <p id="draftTags"></p>
+          </div>
         </div>
       </div>
     </section>
@@ -166,7 +290,7 @@
           <p class="ep-note">약 16초 동안 처음부터 재생하며 녹화해요. 끝날 때까지 이 탭을 닫지 마세요.
             <button type="button" class="mini-btn" id="exportCancel" style="margin-left:6px;height:28px">취소</button></p>
         </div>
-        <p class="hint">브라우저 녹화는 720×1280 · 30fps 빠른 미리보기용이에요. 인스타 업로드용 고화질 1080×1920 MP4는 ‘피클에게 MP4 추출 요청 복사’를 붙여넣어 주세요.</p>
+        <p class="hint" id="exportHint">브라우저 녹화는 720×1280 · 30fps 빠른 미리보기용이에요. 인스타 업로드용 고화질 1080×1920 MP4는 ‘피클에게 MP4 추출 요청 복사’를 붙여넣어 주세요.</p>
       </div>
     </section>
 
@@ -175,6 +299,7 @@
 
 <nav class="tabbar" aria-label="편집 탭">
   <button type="button" data-tab="cuts" class="on"><span class="ti">🎞</span>컷</button>
+  <button type="button" data-tab="plan"><span class="ti">🧭</span>기획</button>
   <button type="button" data-tab="edit"><span class="ti">✏️</span>편집</button>
   <button type="button" data-tab="export"><span class="ti">📤</span>내보내기</button>
 </nav>
@@ -195,6 +320,6 @@
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="../js/firebase-config.js"></script>
-<script src="js/reels.js?v=4"></script>
+<script src="js/reels.js?v=5"></script>
 </body>
 </html>
